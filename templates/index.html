@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Expense Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="top-actions">
+          <span class="welcome-text">Welcome, {{ user_name }} ({{ user_role|capitalize }})</span>
+          <div class="action-group">
+            {% if user_role == 'admin' %}
+            <a href="/admin" class="btn-secondary">Admin Panel</a>
+            {% endif %}
+            <button id="logout-btn" class="btn-secondary">Logout</button>
+          </div>
+        </div>
+        <div class="header-badge">Smart Finance Workspace</div>
+        <h1>Smart Expense Tracker</h1>
+        <p>Track spending with polished analytics and actionable AI insights.</p>
+      </header>
+
+      <section class="dashboard-grid">
+        <article class="card metric-card">
+          <h2>Total Expenses</h2>
+          <p id="total-expenses">$0.00</p>
+          <span class="metric-meta">All-time spending</span>
+        </article>
+        <article class="card metric-card">
+          <h2>This Month Spending</h2>
+          <p id="this-month-spending">$0.00</p>
+          <span class="metric-meta">Current month total</span>
+        </article>
+        <article class="card metric-card">
+          <h2>Highest Spending Category</h2>
+          <p id="highest-category">N/A</p>
+          <span id="highest-category-meta" class="metric-meta">No data yet</span>
+        </article>
+        <article class="card metric-card">
+          <h2>Most Recent Expense</h2>
+          <p id="most-recent-expense">No expense yet</p>
+          <span id="most-recent-meta" class="metric-meta">Add an expense to populate</span>
+        </article>
+      </section>
+
+      <section class="card insight-card">
+        <h2>Smart Insight</h2>
+        <p id="smart-insight">Insights will appear after adding expenses.</p>
+        <p id="predicted-expense" class="prediction-text">Predicted Month-End Expense: ₹0.00</p>
+        <p id="budget-alert" class="budget-alert hidden">Warning: Budget limit exceeded</p>
+      </section>
+
+      <section class="analytics-grid">
+        <article class="card">
+          <h2>Monthly Expense Trend</h2>
+          <canvas id="monthly-chart" height="140"></canvas>
+        </article>
+        <article class="card">
+          <h2>Category-Wise Spending</h2>
+          <canvas id="category-chart" height="140"></canvas>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="card form-card">
+          <h2>Add Expense</h2>
+          <form id="expense-form">
+            <div class="field">
+              <label for="title">Title</label>
+              <input type="text" id="title" name="title" placeholder="e.g., Grocery shopping" required />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="amount">Amount</label>
+                <input type="number" id="amount" name="amount" step="0.01" min="0.01" placeholder="0.00" required />
+              </div>
+              <div class="field">
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                  <option value="">Select category</option>
+                  <option>Food</option>
+                  <option>Transport</option>
+                  <option>Shopping</option>
+                  <option>Bills</option>
+                  <option>Health</option>
+                  <option>Entertainment</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required />
+              </div>
+              <div class="field">
+                <label for="notes">Notes</label>
+                <input type="text" id="notes" name="notes" placeholder="Optional note" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Add Expense</button>
+            <p id="form-message" class="message"></p>
+          </form>
+          <div class="budget-box">
+            <h3>Monthly Budget</h3>
+            <div class="budget-row">
+              <input
+                type="number"
+                id="budget-limit"
+                min="1"
+                step="0.01"
+                placeholder="Set monthly budget"
+              />
+              <button id="save-budget-btn" class="btn-secondary">Save Budget</button>
+            </div>
+          </div>
+          <div class="export-row">
+            <button id="export-csv-btn" class="btn-secondary">Export Expenses to CSV</button>
+            <button id="export-pdf-btn" class="btn-secondary">Download Expense Report PDF</button>
+          </div>
+        </article>
+
+        <article class="card table-card">
+          <h2>All Expenses</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Notes</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="expense-table-body">
+                <tr>
+                  <td colspan="6">No expenses yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="card recent-card">
+        <h2>Recent Expenses</h2>
+        <ul id="recent-expenses-list" class="recent-list">
+          <li>No recent expenses found.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

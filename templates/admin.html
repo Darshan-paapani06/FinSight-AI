@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Smart Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="top-actions">
+          <span class="welcome-text">Admin: {{ user_name }}</span>
+          <div class="action-group">
+            <a href="/" class="btn-secondary">Back to Dashboard</a>
+            <button id="logout-btn" class="btn-secondary">Logout</button>
+          </div>
+        </div>
+        <div class="header-badge">Admin Control Center</div>
+        <h1>Platform Administration</h1>
+        <p>Monitor users, expenses, and top spenders across the platform.</p>
+      </header>
+
+      <section class="dashboard-grid">
+        <article class="card metric-card">
+          <h2>Total Users</h2>
+          <p id="admin-total-users">0</p>
+        </article>
+        <article class="card metric-card">
+          <h2>Total Expenses</h2>
+          <p id="admin-total-expenses">0</p>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="card">
+          <h2>Users</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Total Spent</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-body"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="card">
+          <h2>Highest Spending Users</h2>
+          <ul id="highest-spenders-list" class="recent-list"></ul>
+        </article>
+      </section>
+
+      <section class="card recent-card">
+        <h2>All Expenses</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-expenses-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='admin.js') }}"></script>
+  </body>
+</html>
